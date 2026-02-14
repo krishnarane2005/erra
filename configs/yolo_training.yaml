@@ -1,0 +1,90 @@
+# =============================================================================
+# YOLO Training Configuration — Eera Object Detection (COCO 2017)
+# =============================================================================
+# This config drives the training pipeline in notebooks/train_yolo.ipynb.
+# Dataset: COCO 2017 — 80-class general object detection for Eera.
+# Override any value at runtime via the notebook or CLI.
+
+# ---------------------------------------------------------------------------
+# Model
+# ---------------------------------------------------------------------------
+model:
+  variant: "yolo11n.pt"          # YOLO11-Nano (pre-trained on COCO)
+  task: "detect"                  # detect | segment | classify
+  input_size: 640                 # Input image resolution (square)
+
+# ---------------------------------------------------------------------------
+# Dataset
+# ---------------------------------------------------------------------------
+dataset:
+  # Use Ultralytics built-in coco.yaml (auto-downloads COCO val2017)
+  # On Kaggle: set source to "builtin" — no manual dataset setup needed!
+  source: "builtin"
+  builtin_yaml: "coco128.yaml"   # Ultralytics built-in (auto-downloads)
+  kaggle_slug: ""                # Only if source="kaggle"
+  local_path: ""                 # Only if source="local"
+  data_yaml: "coco.yaml"         # Will be resolved automatically
+
+# ---------------------------------------------------------------------------
+# Training Hyperparameters
+# ---------------------------------------------------------------------------
+training:
+  epochs: 10                    # Fine-tuning demo (pre-trained model)
+  batch_size: 16
+  optimizer: "auto"              # SGD | Adam | AdamW | auto
+  learning_rate: 0.01
+  weight_decay: 0.0005
+  momentum: 0.937
+  warmup_epochs: 3
+  warmup_momentum: 0.8
+  patience: 5                    # Early stopping patience (0 = disabled)
+  cos_lr: true                   # Cosine LR scheduler
+  label_smoothing: 0.0
+  dropout: 0.0
+  seed: 42
+  workers: 8
+  device: "auto"                 # "auto" | "cpu" | "0" | "0,1" (GPU IDs)
+  amp: true                      # Automatic Mixed Precision
+  resume: false                  # Resume from last checkpoint
+  pretrained: true               # Use COCO pre-trained weights
+
+# ---------------------------------------------------------------------------
+# Data Augmentation
+# ---------------------------------------------------------------------------
+augmentation:
+  hsv_h: 0.015                   # Hue augmentation range
+  hsv_s: 0.7                     # Saturation augmentation range
+  hsv_v: 0.4                     # Value augmentation range
+  degrees: 0.0                   # Rotation (+/- degrees)
+  translate: 0.1                 # Translation (+/- fraction)
+  scale: 0.5                     # Scale (+/- gain)
+  shear: 0.0                     # Shear (+/- degrees)
+  perspective: 0.0               # Perspective (+/- fraction)
+  flipud: 0.0                    # Vertical flip probability
+  fliplr: 0.5                    # Horizontal flip probability
+  mosaic: 1.0                    # Mosaic augmentation probability
+  mixup: 0.0                     # MixUp augmentation probability
+  copy_paste: 0.0                # Copy-Paste augmentation probability
+
+# ---------------------------------------------------------------------------
+# Export
+# ---------------------------------------------------------------------------
+export:
+  formats:
+    - "onnx"
+    - "tflite"
+    # - "coreml"                 # Uncomment on macOS
+  int8: true                     # INT8 quantization for edge models
+  half: false                    # FP16 export
+  simplify: true                 # ONNX simplify
+  opset: 17                      # ONNX opset version
+
+# ---------------------------------------------------------------------------
+# Logging & Output
+# ---------------------------------------------------------------------------
+output:
+  project: "runs/eera_detect"
+  name: "yolo11n_coco_v1"
+  save_period: -1                # Checkpoint save interval (-1 = last only)
+  plots: true                    # Generate training plots
+  verbose: true

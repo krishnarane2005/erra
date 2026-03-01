@@ -39,7 +39,7 @@ env/
 # Model weights (large binary files)
 *.pt
 *.pth
-*.onnx
+# *.onnx
 *.tflite
 *.mlmodel
 *.engine

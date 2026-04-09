@@ -53,11 +53,11 @@ Based on our validation dataset evaluations, the model yielded the following obj
 
 ### 1. F1-Confidence Curve
 Highlights the optimal balance between Precision and Recall. Our model peaks at an F1 score of **0.65** at a threshold of **0.28**.
-![F1-Confidence Curve](notebooks/runs/detect/val/F1_curve.png "F1-Confidence Curve")
+![F1-Confidence Curve](notebooks/runs/detect/val/BoxF1_curve.png "F1-Confidence Curve")
 
 ### 2. Precision-Recall Curve
 Visualizes the direct tradeoff between capturing all relevant objects and returning correct predictions. Overall mAP@0.5 achieved is **0.725**.
-![Precision-Recall Curve](notebooks/runs/detect/val/PR_curve.png "Precision-Recall Curve")
+![Precision-Recall Curve](notebooks/runs/detect/val/BoxPR_curve.png "Precision-Recall Curve")
 
 ### 3. Confusion Matrix
 Highlights exactly which classes the model struggles with or confuses for one another.

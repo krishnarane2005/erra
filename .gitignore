@@ -46,7 +46,6 @@ env/
 *.torchscript
 
 # Training runs & logs
-runs/
 wandb/
 mlruns/
 tensorboard_logs/

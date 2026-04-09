@@ -51,22 +51,30 @@ Based on our validation dataset evaluations, the model yielded the following obj
 
 ## Visualizations
 
-### 1. Error Analysis Bar Chart
-This chart visualizes the distribution of accurate hits, false alarms, and missed objects.
-*(Graphs are automatically saved during the pipeline run in the `runs/` directory).*
+### 1. F1-Confidence Curve
+Highlights the optimal balance between Precision and Recall. Our model peaks at an F1 score of **0.65** at a threshold of **0.28**.
+![F1-Confidence Curve](notebooks/runs/detect/val/F1_curve.png "F1-Confidence Curve")
 
-![Error Analysis](notebooks/runs/detect/val/error_analysis_barplot.png "Error Analysis Bar Plot")
-*(Note: Replace relative path if your actual run plot is saved elsewhere, e.g., using output from seabron directly)*
+### 2. Precision-Recall Curve
+Visualizes the direct tradeoff between capturing all relevant objects and returning correct predictions. Overall mAP@0.5 achieved is **0.725**.
+![Precision-Recall Curve](notebooks/runs/detect/val/PR_curve.png "Precision-Recall Curve")
 
-### 2. Confusion Matrix
-The confusion matrix highlights exactly which classes the model struggles with or confuses for one another.
-
+### 3. Confusion Matrix
+Highlights exactly which classes the model struggles with or confuses for one another.
 ![Confusion Matrix](notebooks/runs/detect/val/confusion_matrix_normalized.png "Normalized Confusion Matrix")
 
-### 3. F1-Confidence Curve
-This curve illustrates how the F1 score peaks across different confidence thresholds.
+---
 
-![F1 Curve](notebooks/runs/detect/val/BoxF1_curve.png "F1 Score Curve")
+## Sample Object Detections
+
+To evaluate real-world readiness, the model is tested on sample images. The predictions below demonstrate the model's ability to accurately place bounding boxes and calculate confidence scores for critical objects in the environment.
+
+<p align="center">
+  <img src="notebooks/runs/detect/val/val_batch0_pred.jpg" alt="Validation Batch 0 Predictions" width="45%" />
+  <img src="notebooks/runs/detect/val/val_batch1_pred.jpg" alt="Validation Batch 1 Predictions" width="45%" />
+</p>
+
+*(Note: Inference prediction images like `val_batch0_pred.jpg` are generated and saved automatically during YOLO's validation phase. If they do not appear, simply copy them from your Kaggle environment into the local `notebooks/runs/detect/val/` folder.)*
 
 ---
 

@@ -66,7 +66,7 @@ The confusion matrix highlights exactly which classes the model struggles with o
 ### 3. F1-Confidence Curve
 This curve illustrates how the F1 score peaks across different confidence thresholds.
 
-![F1 Curve](notebooks/runs/detect/val/F1_curve.png "F1 Score Curve")
+![F1 Curve](notebooks/runs/detect/val/BoxF1_curve.png "F1 Score Curve")
 
 ---
 

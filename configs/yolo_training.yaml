@@ -9,7 +9,7 @@
 # Model
 # ---------------------------------------------------------------------------
 model:
-  variant: "yolo11n.pt"          # YOLO11-Nano (pre-trained on COCO)
+  variant: "yolo11m.pt"          # YOLO11-Medium (pre-trained on COCO)
   task: "detect"                  # detect | segment | classify
   input_size: 640                 # Input image resolution (square)
 
@@ -30,7 +30,7 @@ dataset:
 # ---------------------------------------------------------------------------
 training:
   epochs: 10                    # Fine-tuning demo (pre-trained model)
-  batch_size: 16
+  batch_size: 4
   optimizer: "auto"              # SGD | Adam | AdamW | auto
   learning_rate: 0.01
   weight_decay: 0.0005
@@ -72,9 +72,9 @@ augmentation:
 export:
   formats:
     - "onnx"
-    - "tflite"
+    # - "tflite"
     # - "coreml"                 # Uncomment on macOS
-  int8: true                     # INT8 quantization for edge models
+  int8: false                    # INT8 quantization for edge models
   half: false                    # FP16 export
   simplify: true                 # ONNX simplify
   opset: 17                      # ONNX opset version
@@ -84,7 +84,7 @@ export:
 # ---------------------------------------------------------------------------
 output:
   project: "runs/eera_detect"
-  name: "yolo11n_coco_v1"
+  name: "yolo11m_coco_v1"
   save_period: -1                # Checkpoint save interval (-1 = last only)
   plots: true                    # Generate training plots
   verbose: true

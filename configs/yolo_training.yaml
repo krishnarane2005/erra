@@ -1,37 +1,21 @@
-# =============================================================================
-# YOLO Training Configuration — Eera Object Detection (COCO 2017)
-# =============================================================================
-# This config drives the training pipeline in notebooks/train_yolo.ipynb.
-# Dataset: COCO 2017 — 80-class general object detection for Eera.
-# Override any value at runtime via the notebook or CLI.
 
-# ---------------------------------------------------------------------------
-# Model
-# ---------------------------------------------------------------------------
 model:
-  variant: "yolo11m.pt"          # YOLO11-Medium (pre-trained on COCO)
-  task: "detect"                  # detect | segment | classify
-  input_size: 640                 # Input image resolution (square)
+  variant: "yolo11m.pt"         
+  task: "detect"                 
+  input_size: 640                 
 
-# ---------------------------------------------------------------------------
-# Dataset
-# ---------------------------------------------------------------------------
 dataset:
-  # Use Ultralytics built-in coco.yaml (auto-downloads COCO val2017)
-  # On Kaggle: set source to "builtin" — no manual dataset setup needed!
-  source: "builtin"
-  builtin_yaml: "coco128.yaml"   # Ultralytics built-in (auto-downloads)
-  kaggle_slug: ""                # Only if source="kaggle"
-  local_path: ""                 # Only if source="local"
-  data_yaml: "coco.yaml"         # Will be resolved automatically
 
-# ---------------------------------------------------------------------------
-# Training Hyperparameters
-# ---------------------------------------------------------------------------
+  source: "builtin"
+  builtin_yaml: "coco128.yaml"   
+  kaggle_slug: ""               
+  local_path: ""                 
+  data_yaml: "coco.yaml"         
+
 training:
-  epochs: 10                    # Fine-tuning demo (pre-trained model)
+  epochs: 10                   
   batch_size: 4
-  optimizer: "auto"              # SGD | Adam | AdamW | auto
+  optimizer: "auto"              
   learning_rate: 0.01
   weight_decay: 0.0005
   momentum: 0.937
@@ -43,45 +27,35 @@ training:
   dropout: 0.0
   seed: 42
   workers: 8
-  device: "auto"                 # "auto" | "cpu" | "0" | "0,1" (GPU IDs)
-  amp: true                      # Automatic Mixed Precision
-  resume: false                  # Resume from last checkpoint
-  pretrained: true               # Use COCO pre-trained weights
+  device: "auto"                 
+  amp: true                      
+  resume: false                 
+  pretrained: true              
 
-# ---------------------------------------------------------------------------
-# Data Augmentation
-# ---------------------------------------------------------------------------
 augmentation:
-  hsv_h: 0.015                   # Hue augmentation range
-  hsv_s: 0.7                     # Saturation augmentation range
-  hsv_v: 0.4                     # Value augmentation range
-  degrees: 0.0                   # Rotation (+/- degrees)
-  translate: 0.1                 # Translation (+/- fraction)
-  scale: 0.5                     # Scale (+/- gain)
-  shear: 0.0                     # Shear (+/- degrees)
-  perspective: 0.0               # Perspective (+/- fraction)
-  flipud: 0.0                    # Vertical flip probability
+  hsv_h: 0.015                   
+  hsv_s: 0.7                     
+  hsv_v: 0.4                     
+  degrees: 0.0                   
+  translate: 0.1                 
+  scale: 0.5                     
+  shear: 0.0                     
+  perspective: 0.0              
+  flipud: 0.0                   
   fliplr: 0.5                    # Horizontal flip probability
   mosaic: 1.0                    # Mosaic augmentation probability
   mixup: 0.0                     # MixUp augmentation probability
   copy_paste: 0.0                # Copy-Paste augmentation probability
 
-# ---------------------------------------------------------------------------
-# Export
-# ---------------------------------------------------------------------------
 export:
   formats:
     - "onnx"
-    # - "tflite"
-    # - "coreml"                 # Uncomment on macOS
   int8: false                    # INT8 quantization for edge models
   half: false                    # FP16 export
   simplify: true                 # ONNX simplify
   opset: 17                      # ONNX opset version
 
-# ---------------------------------------------------------------------------
-# Logging & Output
-# ---------------------------------------------------------------------------
+
 output:
   project: "runs/eera_detect"
   name: "yolo11m_coco_v1"

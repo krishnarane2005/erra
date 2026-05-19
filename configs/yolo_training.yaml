@@ -13,7 +13,7 @@ dataset:
   data_yaml: "coco.yaml"         
 
 training:
-  epochs: 10                   
+  epochs: 100                 
   batch_size: 4
   optimizer: "auto"              
   learning_rate: 0.01
